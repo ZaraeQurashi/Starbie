@@ -1,68 +1,57 @@
 # Starbie 
 
-Starbie is a custom star-shaped PCB that combines electronics, embedded programming, and a virtual pet into one project. Built around the **Seeed Studio XIAO ESP32-C3**, Starbie features a small OLED display, motion sensing, environmental sensors, and interactive buttons that let you care for a digital pet.
+Starbie is a custom PCB featuring a small OLED display, motion sensing, and buttons that let you play with a digital pet.
 
 <img width="426" height="390" alt="image" src="https://github.com/user-attachments/assets/dd3cc425-021f-4190-93ed-ba81bd461d19" />
 
 
 ##  Features
 
--  **Custom star-shaped PCB** designed in KiCad
--  **Digital pet** displayed on a 128 × 64 OLED screen
--  **Interactive controls** using two physical buttons
--  **Motion detection** using an MPU6050 accelerometer and gyroscope
--  **Pet-care system** with feeding, playing, petting, and sleeping
--  **Pet statistics** for joy, energy, and fullness
--  **Temperature and humidity readings** using a DHT11 sensor
+-  **Star-shaped PCB** 
+-  **128 x 64 OLED screen** 
+-  **2 buttons** 
+-  **MPU6050 Accelerometer and Gyroscope** 
+-  **DHT11 sensor** 
 
 ## Project Overview
-Building Starbie meant designing the circuit, laying out and routing a PCB and finally editing the software to control
-the hardware. 
+To build Starbie, I had to design the circuits, build the PCB and finally make the software.
 
 I split the project into three main parts:
-- Schematic design: Where I took all the components and connected them to each other using Kicad
-- PCB Design: Where I turned the schematic into a physical board layout, routed traces and prepared the design
-  for manufacturing using KiCad
-- Code: Where I edited the program on Arduino and added personal touches to the base program.
+- Schematic design: Connected the components in Kicad
+- PCB Design: Designed the PCB in Kicad
+- Code: Edited the program using the Arduino IDE
 
 ### Schematic
-The first stage of the project was creating the circuit schematic in KiCad. 
+The first step of the project was making circuit schematic in KiCad. 
 
-I started by setting up the required footprint and symbol libraries. Then I placed
-the components into the schematic and connected them. 
+I installed the necessary footprint and symbol libraries and then connected the components. 
 
-The schematic shows how the XIAO ESP32-C3, OLED display, sensors, buttons, and other components are connected. 
+The schematic shows how the XIAO ESP32-C3, OLED display, other components are connected. 
 
 ![Starbie schematic](https://github.com/user-attachments/assets/8b46631c-d966-47de-a254-decbc8f90cf0)
 
 ### PCB Layout
 
-Once the schematic was finalized, the next step was to convert it into a physical PCB layout. I imported
-all the components into KiCad's PCB Editor and started arranging them on a custom, star shaped board I made
-on the edge cuts layer.
+The next step was to convert the schematic into a PCB. I imported
+all the components and arranged them onto a star shaped PCB into KiCad's PCB Editor.
 
-After arranging the components, I routed the traces to connect the pads according to the schematic on both the F.CU
-and B.CU layer. 
+Then, I routed the traces to connect the pads. 
 
-Finally, after the main layout was done, I added game artwork and my initials to the F.Silkscreen layer,
-which printed the graphics onto the front of the board.
+Finally, I added  artwork and my initials to the F.Silkscreen layer.
 
 <img width="452" height="393" alt="image" src="https://github.com/user-attachments/assets/2ab789e0-04d5-4612-a99f-db8079d1bed6" />
 
 
 ### Firmware and Digital Pet
 
-For the code and firmware, I started with the existing base code and added a sparkle trail effect to make
-the animations more interesting, along with adding my own custom bitmap pet. Then I adjusted the different 
-variable values for the pet's health as well as adding the correct connections.
-
-The firmware controls the display, pet interactions, motion sensing, and statistics.
+For the code and firmware, I added a sparkle trail effect to make
+the animations more interesting and my own custom bitmap pet. 
 
 ![Starbie firmware and digital pet](https://github.com/user-attachments/assets/2725b172-63ad-4cc7-bb97-32b7d4c790d4)
 
 ##  Bill of Materials (BOM)
 
-The following table lists the components used to build Starbie, including their suppliers and costs. All prices are in **CAD**.
+List of components used to build Starbie. Includes suppliers and costs. All prices are in CAD.
 
 | Component | Qty. | Supplier | Cost/Item | Total Cost |
 |---|---:|---|---:|---:|
@@ -77,12 +66,10 @@ The following table lists the components used to build Starbie, including their 
 | **Estimated shipping** | — | — | — | **$21.97** |
 | **Grand Total** | | | | **$84.39** |
 
-**Total estimated cost: $84.39 CAD, including shipping.**
-
 
 ##  Controls
 
-Starbie uses two physical buttons and motion input to interact with the digital pet.
+Starbie uses two  buttons and motion input for the digital pet.
 
 | Input | Action |
 |---|---|
@@ -103,11 +90,9 @@ The radial menu contains four actions for caring for the pet.
 | Down | **FEED** | +3 | +2 | +18 |
 | Left | **PET** | +7 | 0 | 0 |
 
-The values represent the changes applied to the pet's statistics when each action is performed.
-
 ##  Hardware Connections
 
-The firmware uses the following pin assignments for the XIAO ESP32-C3.
+Pin assignments for the XIAO ESP32-C3:
 
 | Component | Signal | XIAO ESP32-C3 Pin |
 |---|---|---|
@@ -119,22 +104,18 @@ The firmware uses the following pin assignments for the XIAO ESP32-C3.
 | Button 1 | Input | D2 / GPIO4 |
 | Button 2 | Input | D3 / GPIO5 |
 
-The OLED display uses the I²C address `0x3C`, while the MPU6050 uses the I²C address `0x68`.
-
 
 ##  Firmware
 
-Starbie's firmware is written in **C++ for the Arduino environment**. It manages the display, reads sensor data, handles button input, and updates the digital pet's statistics.
+Starbie's firmware is written in C++ for the Arduino environment
 
 ### How It Works
 
-- **Display:** The SSD1306 OLED displays the pet sprite, radial menu, and statistics.
-- **Motion sensing:** The MPU6050's accelerometer detects board tilt to navigate the menu and shaking to trigger an interaction.
-- **Pet interactions:** Feeding, playing, petting, and sleeping modify the pet's joy, energy, and fullness.
-- **Statistics:** The pet's statistics are saved using the ESP32's Preferences functionality, allowing them to persist between restarts.
-- **Environmental data:** The DHT11 provides temperature and humidity readings for the statistics display.
+- The SSD1306 OLED shows the pet sprite and stats
+- The MPU6050's accelerometer detects shaking and tilting
+- The DHT11 provides temperature and humidity readings
 
-The firmware is configured for a **128 × 64 display** and uses a **32 × 32 pixel pet bitmap**.
+The firmware is configured for a 128 × 64 display and uses a 32 × 32 pixel pet bitmap.
 
 ### Required Libraries
 
@@ -146,27 +127,20 @@ Install the following libraries through the Arduino IDE Library Manager:
 - `Adafruit Unified Sensor`
 - `DHT sensor library`
 
-The ESP32 board support package must also be installed and configured for the XIAO ESP32-C3.
-
 ### Uploading the Firmware
 
 1. Install the Arduino IDE.
-2. Install the ESP32 board support package and the libraries listed above.
+2. Install the libraries listed above.
 3. Connect the XIAO ESP32-C3 to your computer.
 4. Open the Starbie firmware `.ino` file.
-5. Select the appropriate XIAO ESP32-C3 board and serial port.
-6. Compile the sketch and resolve any errors.
 7. Upload the firmware to the microcontroller.
-8. Test the display, buttons, sensors, and pet interactions.
 
 ### Manufacturing Files
 
-This repository includes the design files needed to continue editing the PCB.
-
 | File | Purpose |
 |---|---|
-| `.kicad_sch` | Editable schematic |
-| `.kicad_pcb` | Editable PCB layout |
+| `.kicad_sch` | Schematic |
+| `.kicad_pcb` | PCB layout |
 | `.kicad_pro` | KiCad project settings |
 | Gerber files | PCB fabrication layers |
 | Firmware `.ino` | Arduino firmware |
